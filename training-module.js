@@ -22,18 +22,17 @@
 
   const currentProgram = () => programs[state.programId] || programs["home-four-split"];
   const currentPlan = () => currentProgram().days[state.dayIndex];
-  const totalSets = (plan) => plan.exercises.reduce((sum, exercise) => sum + exercise.sets, 0);
   const notify = (message) => {
     if (typeof window.showToast === "function") window.showToast(message);
   };
 
   function renderLibrary() {
     trainingGrid.innerHTML = library.map((item) => {
-      const coverClass = item.id === "four-split-training" ? " has-four-split-cover" : "";
-      const content = `<div class="training-plan-art${coverClass}"></div><div class="training-plan-info"><h2>${item.name}</h2><p class="training-plan-parts">${item.parts}</p><span class="training-plan-author">${item.author}</span></div>`;
       if (!item.available) {
-        return `<button class="training-plan-card is-unavailable" type="button" data-training-placeholder aria-label="未添加的健身计划"><div class="training-plan-art"></div><div class="training-plan-info training-plan-info-empty" aria-hidden="true"></div></button>`;
+        return `<div class="training-plan-card is-unavailable" aria-hidden="true"><div class="training-plan-art"></div><div class="training-plan-info training-plan-info-empty"></div></div>`;
       }
+      const cover = item.id === "four-split-training" ? "four-split-training.jpg" : "training-hero.jpg";
+      const content = `<div class="training-plan-art"><img class="training-plan-cover" data-cover="${item.id}" src="${cover}" alt="${item.name}封面" loading="lazy" decoding="async"></div><div class="training-plan-info"><h2>${item.name}</h2><p class="training-plan-parts">${item.parts}</p><span class="training-plan-author">${item.author}</span></div>`;
       return `<a class="training-plan-card is-available" href="#training/${item.id}" aria-label="打开${item.name}">${content}</a>`;
     }).join("");
   }
@@ -58,7 +57,6 @@
         <button class="training-cue-button" type="button" data-training-warmup="${index}">动作要点</button>
       </div>`;
     }).join("");
-    warmupList.hidden = false;
   }
 
   function renderExercises() {
@@ -162,11 +160,6 @@
     button.addEventListener("click", () => {
       location.hash = button.dataset.moduleTarget === "training" ? "#training" : "#habits";
     });
-  });
-
-  trainingGrid.addEventListener("click", (event) => {
-    const placeholder = event.target.closest("[data-training-placeholder]");
-    if (placeholder) notify("该训练计划内容将在后续补充。");
   });
 
   $("#trainingBackButton").addEventListener("click", () => { location.hash = "#training"; });

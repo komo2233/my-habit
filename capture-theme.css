@@ -44,55 +44,6 @@ body {
   min-height: 64px;
 }
 
-.brand {
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark,
-.brand-mark-new {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  color: var(--ink);
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -.04em;
-}
-
-.brand-copy {
-  display: grid;
-  gap: 2px;
-}
-
-.brand-copy strong {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -.035em;
-  line-height: 1.05;
-}
-
-.brand-copy small {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: .15em;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.brand-dot {
-  display: none;
-}
-
 .module-nav {
   gap: 28px;
 }
@@ -106,12 +57,6 @@ body {
 .module-nav-button.is-active {
   color: var(--ink);
   font-weight: 700;
-}
-
-.module-nav-button.is-active::after {
-  bottom: 0;
-  height: 3px;
-  background: var(--accent);
 }
 
 .header-actions {
@@ -436,20 +381,6 @@ body {
   letter-spacing: -.065em;
 }
 
-.training-library-copy {
-  max-width: 600px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-.training-library-count strong {
-  color: var(--ink);
-  font-size: 48px;
-  font-weight: 550;
-  letter-spacing: -.08em;
-}
-
 .training-grid {
   gap: 22px;
   padding-top: 26px;
@@ -472,20 +403,6 @@ body {
   background: linear-gradient(145deg, #1b3222, #101d14);
 }
 
-.training-plan-tag {
-  padding: 6px 9px;
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--accent);
-  font-size: 9px;
-}
-
-.training-plan-status {
-  padding: 6px 9px;
-  border-radius: 999px;
-  font-size: 9px;
-}
-
 .training-plan-info {
   padding: 18px 19px 19px;
 }
@@ -499,12 +416,6 @@ body {
 .training-plan-parts {
   margin-top: 8px;
   font-size: 12px;
-}
-
-.training-plan-meta {
-  margin-top: 16px;
-  padding-top: 13px;
-  font-size: 10px;
 }
 
 .training-plan-view {
@@ -522,55 +433,16 @@ body {
   padding: 24px 0 30px;
 }
 
-.training-detail-kicker {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
-}
-
-.training-detail-kicker::before {
-  background: var(--accent);
-  height: 2px;
-}
-
 .training-detail-title-row h1 {
   font-size: clamp(52px, 5.8vw, 74px);
   font-weight: 650;
   letter-spacing: -.07em;
 }
 
-.training-available-chip {
-  padding: 7px 11px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  font-weight: 650;
-}
-
-.training-detail-sub {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.training-detail-stats span {
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(255, 253, 248, .6);
-}
-
 .training-detail-layout {
   grid-template-columns: 244px minmax(0, 1fr);
   gap: 28px;
   padding-top: 28px;
-}
-
-.training-day-panel-title {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 
 .training-day-button {
@@ -619,11 +491,6 @@ body {
   background: var(--accent-soft);
 }
 
-.training-exercise-heading h2 {
-  font-size: 23px;
-  font-weight: 650;
-}
-
 .training-exercise-card {
   border-radius: 16px;
   background: var(--paper);
@@ -664,10 +531,6 @@ body {
   color: var(--ink);
 }
 
-.module-bottom-button.is-active::after {
-  display: none;
-}
-
 @media (max-width: 1050px) {
   .app-shell {
     width: calc(100% - 40px);
@@ -690,20 +553,6 @@ body {
 
   .app-header {
     min-height: 54px;
-  }
-
-  .brand-mark,
-  .brand-mark-new {
-    width: 32px;
-    height: 32px;
-  }
-
-  .brand-copy strong {
-    font-size: 16px;
-  }
-
-  .brand-copy small {
-    font-size: 7px;
   }
 
   .header-actions {
@@ -790,10 +639,6 @@ body {
     font-size: 48px;
   }
 
-  .training-library-copy {
-    font-size: 12px;
-  }
-
   .training-grid {
     gap: 14px;
     padding-top: 18px;
@@ -862,10 +707,6 @@ body {
     padding: 10px 13px 14px;
   }
 
-  .training-exercise-heading h2 {
-    font-size: 20px;
-  }
-
   .modal-content {
     padding: 22px;
   }
@@ -927,10 +768,6 @@ body {
   padding: 9px 12px;
 }
 
-.training-warmup-index {
-  font-size: 8px;
-}
-
 .training-warmup-row h3 {
   margin-bottom: 1px;
   font-size: 11px;
@@ -962,14 +799,6 @@ body {
   border-bottom: 0;
 }
 
-.training-exercise-top {
-  padding: 8px 12px 0;
-}
-
-.training-exercise-index {
-  font-size: 8px;
-}
-
 .training-group-chip {
   padding: 3px 6px;
   font-size: 8px;
@@ -995,20 +824,6 @@ body {
 .training-exercise-copy h3 {
   margin: 0 0 4px;
   font-size: 12px;
-}
-
-.training-exercise-copy p {
-  display: none;
-}
-
-.training-exercise-meta {
-  gap: 3px;
-  margin-top: 0;
-}
-
-.training-exercise-meta span {
-  padding: 3px 5px;
-  font-size: 8px;
 }
 
 .training-exercise-action {
@@ -1085,31 +900,9 @@ body {
   padding: 12px 0 26px;
 }
 
-.training-detail-copy {
-  min-width: 0;
-}
-
 .training-detail-title-row h1 {
   font-size: clamp(36px, 3.8vw, 48px);
   letter-spacing: -.055em;
-}
-
-.training-detail-cover {
-  width: 100%;
-  aspect-ratio: 2.4 / 1;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 14px 36px rgba(50, 46, 32, .08);
-}
-
-.training-detail-cover img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center 46%;
 }
 
 .training-detail-layout {
@@ -1291,10 +1084,6 @@ body {
     gap: 16px;
   }
 
-  .training-detail-cover {
-    max-width: 100%;
-  }
-
   .training-detail-layout {
     grid-template-columns: 1fr;
   }
@@ -1316,11 +1105,6 @@ body {
 
   .training-detail-title-row h1 {
     font-size: 41px;
-  }
-
-  .training-detail-cover {
-    aspect-ratio: 2.35 / 1;
-    border-radius: 15px;
   }
 
   .training-detail-layout {
@@ -1439,20 +1223,9 @@ body {
   padding: 10px 0 24px;
 }
 
-.training-detail-copy {
-  flex: 0 0 auto;
-}
-
 .training-detail-title-row h1 {
   font-size: 38px;
   letter-spacing: -.05em;
-}
-
-.training-detail-cover {
-  flex: 0 0 300px;
-  width: 300px;
-  max-width: 300px;
-  aspect-ratio: 2.4 / 1;
 }
 
 .training-warmup-row {
@@ -1510,24 +1283,11 @@ body {
   color: var(--muted);
 }
 
-.training-day-panel-title,
-.training-available-chip,
-#trainingWarmupSub,
-#trainingExerciseCount {
-  display: none !important;
-}
-
 @media (max-width: 900px) {
   .training-detail-head {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .training-detail-cover {
-    flex-basis: auto;
-    width: 100%;
-    max-width: 100%;
   }
 }
 
@@ -1542,11 +1302,6 @@ body {
 
   .training-detail-title-row h1 {
     font-size: 34px;
-  }
-
-  .training-detail-cover {
-    width: 100%;
-    max-width: 100%;
   }
 
   .training-warmup-row {
@@ -1584,10 +1339,6 @@ body {
 .training-detail-head {
   display: block;
   padding: 10px 0 20px;
-}
-
-.training-detail-cover {
-  display: none !important;
 }
 
 .training-detail-title-row h1 {
@@ -2040,11 +1791,6 @@ body {
     grid-row: 1 / span 2;
   }
 }
-.training-plan-card.is-available .training-plan-art.has-four-split-cover {
-  background-image: url('four-split-training.jpg');
-  background-position: center 50%;
-  background-size: cover;
-}
 
 .training-detail-main {
   align-items: start;
@@ -2103,10 +1849,6 @@ body {
 
 .module-nav-button.is-active {
   color: var(--ink);
-}
-
-.module-nav-button.is-active::after {
-  display: none;
 }
 
 .module-nav-icon {
@@ -2176,10 +1918,6 @@ body {
   background: transparent;
 }
 
-.module-bottom-button.is-active::after {
-  display: none;
-}
-
 .module-bottom-button .module-nav-icon {
   width: 28px;
   height: 28px;
@@ -2213,17 +1951,5 @@ body {
     padding-bottom: 82px;
   }
 }
-body[data-module="training"] .page-footer {
-  display: none;
-}
 
-@media (max-width: 760px) {
-  .module-bottom-nav {
-    display: none !important;
-  }
-
-  body {
-    padding-bottom: 0;
-  }
-}
 

@@ -9,9 +9,6 @@
   <meta name="site-kind" content="software" />
   <title>习惯打卡 · 日常</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%230d2a1c'/%3E%3Crect x='25' y='25' width='50' height='50' rx='12' fill='%23f6e016'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 :root {
   --bg: #f7f7f7;
@@ -30,9 +27,9 @@
   --dark-line: rgba(247, 247, 247, 0.14);
   --dark-muted: #a6b4ac;
   --danger: #a94338;
-  --font-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
-  --font-text: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
-  --font-mono: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-text: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 18px;
@@ -128,28 +125,6 @@ svg {
   justify-content: space-between;
   gap: 24px;
   min-height: 56px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent);
 }
 
 .header-actions {
@@ -291,22 +266,13 @@ svg {
   grid-template-columns: minmax(0, 1fr) 360px;
   align-items: stretch;
   gap: 16px;
-}
-
-.surface,
-.surface-dark {
+}.surface{
   border-radius: var(--r-xl);
 }
 
 .surface {
   border: 1px solid var(--line);
   background: var(--paper);
-}
-
-.surface-dark {
-  border: 1px solid var(--dark-surface);
-  color: var(--paper);
-  background: var(--dark);
 }
 
 .calendar-panel {
@@ -928,17 +894,6 @@ svg {
   height: 15px;
 }
 
-.app-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px 2px 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
 .modal {
   width: min(520px, calc(100% - 32px));
   max-height: calc(100vh - 32px);
@@ -1082,28 +1037,6 @@ svg {
   justify-content: flex-end;
   gap: 8px;
   margin-top: 16px;
-}
-
-.account-row {
-  display: grid;
-  gap: 4px;
-  padding: 14px 15px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface-soft);
-}
-
-.account-row span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.account-row strong {
-  overflow: hidden;
-  font-size: 15px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .sync-row {
@@ -1458,10 +1391,6 @@ svg {
     gap: 12px;
   }
 
-  .brand-name {
-    font-size: 19px;
-  }
-
   .header-actions {
     gap: 5px;
   }
@@ -1586,13 +1515,6 @@ svg {
 
   .detail-habit {
     gap: 5px;
-  }
-
-  .app-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding-bottom: 8px;
   }
 
   .modal {
@@ -2182,8 +2104,8 @@ svg {
     transform: translateX(-50%);
   }
 }</style>
-  <link rel="stylesheet" href="training-module.css" />
-  <link rel="stylesheet" href="capture-theme.css" />
+  <link rel="stylesheet" href="training-module.css?v=cleanup-1" />
+  <link rel="stylesheet" href="capture-theme.css?v=cleanup-1" />
 </head>
 <body data-module="habits">
   <a class="skip-link" href="#calendarPanel">跳到月历</a>
@@ -2517,7 +2439,6 @@ svg {
 const STORAGE_KEY = "weiguang-habit-tracker-v1";
 const MOTIVATION_KEY = "weiguang-habit-motivation-last";
 
-const CLOUD_CONFIG_KEY = "weiguang-cloud-config-v1";
 const CLOUD_SESSION_KEY = "weiguang-cloud-session-v1";
 const EMBEDDED_CLOUD_CONFIG = {
   supabaseUrl: "https://mlqetqrlxcyoulertpbv.supabase.co",
@@ -2652,7 +2573,6 @@ let cloudLastSyncAt = null;
 let cloudDirty = false;
 let cloudSaveTimer = null;
 let cloudSyncing = false;
-let cloudPollTimer = null;
 let selectedAccountAvatar = "";
 
 function toISO(date) {
@@ -2745,28 +2665,7 @@ function loadCloudConfig() {
   const embeddedUrl = String(EMBEDDED_CLOUD_CONFIG.supabaseUrl || "").trim().replace(/\/+$/, "");
   const embeddedKey = String(EMBEDDED_CLOUD_CONFIG.supabaseAnonKey || "").trim();
   if (embeddedUrl && embeddedKey) return { supabaseUrl: embeddedUrl, supabaseAnonKey: embeddedKey };
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY) || "null");
-    if (saved && typeof saved.supabaseUrl === "string" && typeof saved.supabaseAnonKey === "string") {
-      return {
-        supabaseUrl: saved.supabaseUrl.trim().replace(/\/+$/, ""),
-        supabaseAnonKey: saved.supabaseAnonKey.trim()
-      };
-    }
-  } catch (error) {
-    // Cloud sync stays disabled when local configuration is unavailable.
-  }
   return null;
-}
-
-function persistCloudConfig(config) {
-  cloudConfig = config;
-  try {
-    localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(config));
-  } catch (error) {
-    // The current session can still use the configuration.
-  }
 }
 
 function loadCloudSession() {
@@ -2899,22 +2798,6 @@ function getMonthStats(date) {
     checkinDays,
     rate: possibleChecks > 0 ? Math.round((completedChecks / possibleChecks) * 100) : 0
   };
-}
-
-function getGlobalStreak() {
-  let cursor = parseDate(todayISO());
-  if (getCompletedHabits(toISO(cursor)).length === 0) cursor = addDays(cursor, -1);
-
-  let streak = 0;
-  for (let index = 0; index < 3660; index += 1) {
-    const dateISO = toISO(cursor);
-    const activeHabits = getActiveHabits(dateISO);
-    const completed = activeHabits.filter((habit) => isHabitChecked(dateISO, habit.id)).length;
-    if (activeHabits.length === 0 || completed === 0) break;
-    streak += 1;
-    cursor = addDays(cursor, -1);
-  }
-  return streak;
 }
 
 function renderChip(habit) {
@@ -4514,7 +4397,7 @@ bindEvents();
 renderAll();
 updateCloudDialogView();
 if (cloudConfig && cloudSession) pullCloudSnapshot(false);
-cloudPollTimer = window.setInterval(() => {
+window.setInterval(() => {
   if (!document.hidden && cloudConfig && cloudSession && !cloudSyncing && !cloudDirty) pullCloudSnapshot(false);
 }, 20000);
 window.addEventListener("online", () => {
@@ -4525,10 +4408,11 @@ window.addEventListener("online", () => {
 });
   
   </script>
-  <script src="training-data.js"></script>
-  <script src="training-module.js"></script>
+  <script src="training-data.js?v=cleanup-1"></script>
+  <script src="training-module.js?v=cleanup-1"></script>
 </body>
 </html>
+
 
 
 
